@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060c"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap"><title>NEON TOOLS // Cyber Workspace</title>
+<style>
+:root{--bg:#090d13;--panel:#111923;--panel2:#151f2b;--line:#293544;--gold:#c9a96e;--gold2:#e7d7b5;--text:#f3f1ec;--muted:#8995a3;--green:#8fc6ae;--red:#e18b8b;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#55432938,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{max-width:1250px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border:1px solid #8c744c;border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:900;background:linear-gradient(145deg,#24221c,#101720);box-shadow:0 0 25px #c9a96e18}
+.brand b{letter-spacing:.16em;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:22px;padding-top:22px}.side,.card{background:linear-gradient(160deg,#151e29,#0f151d);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.side{padding:14px;height:max-content;position:sticky;top:15px}.nav{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:11px;margin:3px 0}.nav.active,.nav:hover{background:#c9a96e16;color:var(--gold2)}.side .hint{border-top:1px solid var(--line);margin-top:12px;padding:14px 8px 4px;color:var(--muted);font-size:11px}
+main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:4px 0 18px}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:10px;font-weight:800}.heading h1{margin:5px 0 0;font-size:clamp(23px,4vw,32px);letter-spacing:-.04em}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:18px}.stat{font-size:28px;font-weight:800;letter-spacing:-.04em;margin-top:8px}.stat small{font-size:11px;color:var(--gold);letter-spacing:.12em}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tool{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#182331,#101720);transition:.2s}.tool:hover{transform:translateY(-3px);border-color:#8c744c}.tool .glyph{font-size:22px;color:var(--gold)}.tool h3{margin:8px 0 3px}.tool p{color:var(--muted);font-size:12px;min-height:36px}.tool button,.primary{border:1px solid #8c744c;background:linear-gradient(135deg,#d5b77e,#a98448);color:#17130d;font-weight:800;border-radius:10px;padding:10px 14px}.secondary{border:1px solid var(--line);background:#18222e;color:var(--text);border-radius:10px;padding:10px 14px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);letter-spacing:.1em}.field input,.field textarea,.field select{width:100%;background:#0a1017;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.auth{max-width:440px;margin:8vh auto;padding:26px}.auth h1{font-size:26px}.auth .primary{width:100%;margin-top:8px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:#111923;color:var(--muted)}.tabs button.active{color:var(--gold2);border-color:#8c744c;background:#c9a96e12}
+.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d141c}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#18222e;box-shadow:var(--shadow);z-index:5;max-width:90vw}.danger{color:var(--red)}.positive{color:var(--green)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto}.side .hint{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shell{padding:14px}.tools,.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{display:none}.heading{align-items:flex-start;flex-direction:column}}
+:root{--bg:#04060c;--panel:#0a1120;--panel2:#0e1a30;--line:rgba(0,229,255,.2);--gold:#00e5ff;--gold2:#b8f7ff;--text:#e8f6ff;--muted:#8097ad;--green:#39ff88;--red:#ff3d71;--mag:#ff2bd6;--shadow:0 0 40px rgba(0,229,255,.12);--fd:Orbitron,sans-serif;color-scheme:dark}
+body{font-family:Rajdhani,Inter,system-ui,sans-serif;font-size:16px;font-weight:500;background:radial-gradient(900px 500px at 88% -8%,rgba(255,43,214,.17),transparent 60%),radial-gradient(800px 520px at 0 8%,rgba(0,229,255,.15),transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 25%,#000 25%,transparent 80%);animation:grid 14s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);opacity:.22}
+@keyframes grid{to{background-position:0 48px,48px 0}}
+.shell{position:relative;z-index:1}
+.top{border-bottom:1px solid var(--line);position:relative}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:160px;background:linear-gradient(90deg,var(--gold),var(--mag),transparent);animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{to{width:100%}}
+h1,h2,h3,.stat,.brand b{font-family:var(--fd)}
+h1,h2{text-shadow:0 0 22px rgba(0,229,255,.35)}
+.mark{border-radius:6px;border:1px solid var(--gold);background:#06101c;color:var(--gold);font-family:var(--fd);box-shadow:0 0 22px rgba(0,229,255,.5),inset 0 0 12px rgba(0,229,255,.25);animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px rgba(255,43,214,.6),inset 0 0 14px rgba(255,43,214,.3);border-color:var(--mag);color:var(--mag)}}
+.brand small,.eyebrow{font-family:var(--fd);letter-spacing:.2em}.eyebrow{color:var(--mag);font-size:10px}
+.pill{border-color:var(--line);color:var(--gold2);font-family:var(--fd);font-size:10px;background:rgba(0,229,255,.05)}
+#connection::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.card,.tool{position:relative;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--gold),var(--gold)) 0 0/18px 2px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 0/2px 18px no-repeat,linear-gradient(var(--mag),var(--mag)) 100% 100%/18px 2px no-repeat,linear-gradient(var(--mag),var(--mag)) 100% 100%/2px 18px no-repeat,linear-gradient(160deg,rgba(14,26,48,.88),rgba(8,14,28,.94));box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.tool{overflow:hidden;animation:pg .6s both;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tool:nth-child(2){animation-delay:.06s}.tool:nth-child(3){animation-delay:.12s}.tool:nth-child(4){animation-delay:.18s}.tool:nth-child(5){animation-delay:.24s}
+.tool::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(0,229,255,.16) 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s}
+.tool:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 0 28px rgba(0,229,255,.25),0 14px 40px rgba(0,0,0,.5)}.tool:hover::after{transform:translateX(120%)}
+.tool .glyph{color:var(--gold);font-size:26px;text-shadow:0 0 16px var(--gold);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -4px}}
+.tool button,.primary{position:relative;overflow:hidden;border:0;border-radius:4px;font:700 12px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#021016;background:linear-gradient(120deg,#00e5ff,#00ffa8);padding:13px 16px;box-shadow:0 0 18px rgba(0,229,255,.35);transition:transform .2s,box-shadow .2s}
+.tool button:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,229,255,.7)}.primary:disabled{opacity:.5;transform:none}
+.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%)}.primary:hover::after{transform:translateX(120%);transition:transform .6s}
+.secondary{border:1px solid var(--line);border-radius:4px;background:rgba(0,229,255,.06);color:var(--gold2);font:600 11px var(--fd);letter-spacing:.1em;transition:border-color .2s,box-shadow .2s,transform .2s}
+.secondary:hover:not(:disabled){border-color:var(--gold);box-shadow:0 0 18px rgba(0,229,255,.3);transform:translateY(-1px)}.secondary:disabled{opacity:.4;cursor:not-allowed}
+.nav{font-family:var(--fd);font-size:11px;letter-spacing:.08em;border-left:2px solid transparent;border-radius:4px;transition:all .2s}
+.nav.active,.nav:hover{background:linear-gradient(90deg,rgba(0,229,255,.18),transparent);color:#fff;border-left-color:var(--gold)}
+.stat{color:#fff;text-shadow:0 0 18px rgba(0,229,255,.7)}.stat small{color:var(--gold)}
+.field label{font-family:var(--fd);font-size:10px;letter-spacing:.16em;color:var(--gold)}
+.field input,.field textarea,.field select{background:rgba(2,6,14,.85);border:1px solid var(--line);border-radius:4px;font:13px ui-monospace,Consolas,monospace;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(0,229,255,.25)}
+#toolOutput{color:var(--green)}.flash{animation:flash 1.1s}
+@keyframes flash{0%{box-shadow:0 0 0 2px var(--green),0 0 40px var(--green)}100%{box-shadow:0 0 0 0 transparent}}
+.tabs button{border-radius:4px;font-family:var(--fd);font-size:11px;background:rgba(0,229,255,.04);transition:.2s}.tabs button.active{color:#fff;border-color:var(--gold);background:rgba(0,229,255,.14);box-shadow:0 0 16px rgba(0,229,255,.25)}
+.item{border-radius:4px;border-left:2px solid var(--gold);background:rgba(2,8,18,.7);animation:pg .4s both}
+.toast{border:1px solid var(--gold);border-radius:4px;background:rgba(4,10,20,.95);color:var(--gold2);box-shadow:0 0 28px rgba(0,229,255,.35)}.toast:not(.hidden){animation:toast .35s}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}}
+main>section:not(.hidden),#authView:not(.hidden),#toolRunner:not(.hidden){animation:pg .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(16px)}}
+.auth h1{animation:glitch 5s infinite}
+@keyframes glitch{0%,90%,100%{text-shadow:0 0 22px rgba(0,229,255,.35);transform:none}92%{text-shadow:-3px 0 var(--mag),3px 0 var(--gold);transform:translateX(2px)}94%{text-shadow:3px 0 var(--mag),-3px 0 var(--gold);transform:translateX(-2px)}96%{text-shadow:none;transform:none}}
+.remember{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 4px;cursor:pointer}.remember input{accent-color:var(--gold);width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="mark">N</div><div><b>NEON TOOLS</b><small>CYBER WORKSPACE // WEB EDITION</small></div></div><div class="row" style="flex:0;gap:8px"><span class="pill" id="connection">API NOT CONNECTED</span><button class="secondary hidden" id="logoutBtn">LOG OUT</button></div></header>
+
+<section id="authView" class="card auth">
+ <div class="eyebrow">SECURE ACCESS</div><h1>Welcome back.</h1><p class="muted">Sign in to access your tools and points wallet.</p>
+ <div class="tabs"><button class="active" data-auth="login">LOGIN</button><button data-auth="register">CREATE ACCOUNT</button></div>
+ <form id="authForm"><div class="field"><label>USERNAME</label><input id="username" autocomplete="username" required minlength="3"></div><div class="field"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" required minlength="6"></div><button class="primary" id="authSubmit">SIGN IN</button></form>
+ <p class="muted" style="font-size:11px">Your session can be saved on this device. Passwords are never stored.</p>
+</section>
+
+<div id="appView" class="layout hidden">
+ <aside class="side">
+  <button class="nav active" data-page="home">◈ &nbsp; Overview</button>
+  <button class="nav" data-page="tools">▣ &nbsp; Tools</button>
+  <button class="nav" data-page="wallet">◉ &nbsp; Points wallet</button>
+  <button class="nav" data-page="activity">≡ &nbsp; Activity</button>
+  <div class="hint">NEON TOOLS<br><span style="color:var(--gold)">●</span> Secure workspace</div>
+ </aside>
+ <main>
+  <section id="page-home">
+   <div class="heading"><div><div class="eyebrow">WORKSPACE OVERVIEW</div><h1>Dashboard</h1><div class="muted">Your tools, balance and recent activity.</div></div><span class="pill" id="userTag">USER</span></div>
+   <div class="grid">
+    <div class="card"><div class="muted">AVAILABLE POINTS</div><div class="stat" id="balanceHome">— <small>PTS</small></div></div>
+    <div class="card"><div class="muted">COST PER SUCCESSFUL RUN</div><div class="stat">100 <small>PTS</small></div></div>
+    <div class="card"><div class="muted">TOOLS IN WORKSPACE</div><div class="stat">05 <small>TOOLS</small></div></div>
+   </div>
+   <div class="heading" style="margin-top:24px"><div><div class="eyebrow">AVAILABLE MODULES</div><h1 style="font-size:22px">Your tools</h1></div><button class="secondary" data-goto="tools">VIEW ALL</button></div>
+   <div id="homeTools" class="tools"></div>
+  </section>
+  <section id="page-tools" class="hidden">
+   <div class="heading"><div><div class="eyebrow">FIVE MODULE WORKSPACE</div><h1>Tools</h1><div class="muted">Opening a tool is free. Successful actions cost 100 points.</div></div></div>
+   <div id="allTools" class="tools"></div>
+   <div id="toolRunner" class="card hidden" style="margin-top:16px">
+    <div class="row"><div><div class="eyebrow">TOOL WORKSPACE</div><h2 id="runnerTitle" style="margin:4px 0">Tool</h2></div><button class="secondary" id="closeRunner" style="flex:0">CLOSE</button></div>
+    <p class="muted" id="runnerDesc">Connect your tool implementation to the backend run endpoint.</p>
+    <div class="field"><label>INPUT / CONFIGURATION</label><textarea id="toolInput" rows="6" placeholder="Paste or enter the data required by this tool..."></textarea></div>
+    <div class="row"><button class="primary" id="runTool">RUN TOOL · 100 PTS ON SUCCESS</button><span class="muted" id="runStatus">Ready</span></div>
+    <div class="field"><label>RESULT</label><textarea id="toolOutput" rows="7" readonly placeholder="Successful output will appear here."></textarea></div>
+   </div>
+  </section>
+  <section id="page-wallet" class="hidden">
+   <div class="heading"><div><div class="eyebrow">ACCOUNT CREDITS</div><h1>Points wallet</h1><div class="muted">Redeem your signed ALP3 key to add points.</div></div></div>
+   <div class="card"><div class="muted">CURRENT BALANCE</div><div class="stat" id="balanceWallet">— <small>PTS</small></div>
+    <div class="field"><label>ALP3 REDEMPTION KEY</label><input id="redeemKey" placeholder="ALP3.xxxxx.yyyyy"></div><button class="primary" id="redeemBtn">REDEEM KEY</button>
+   </div>
+  </section>
+  <section id="page-activity" class="hidden">
+   <div class="heading"><div><div class="eyebrow">ACCOUNT LEDGER</div><h1>Activity</h1><div class="muted">Recent point transactions and tool runs.</div></div></div>
+   <div class="card"><div id="activityList" class="list"><div class="muted">No activity loaded.</div></div></div>
+  </section>
+ </main>
+</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+/* NEON TOOLS: five tools ported from the Lua project */
+window.NT_DATA={"kills": [{"id": "10309002", "name": "Holger", "values": ["400006", "400007"]}, {"id": "10120002", "name": "ASVAL", "values": ["800034", "800030"]}, {"id": "10118002", "name": "PEACEKEEPER", "values": ["300041", "300040"]}, {"id": "10415002", "name": "FENNEC", "values": ["300025", "300024"]}, {"id": "10133002", "name": "F", "values": ["800043", "800044"]}, {"id": "10314002", "name": "MG", "values": ["800039", "800040"]}, {"id": "10132002", "name": "Type", "values": ["800036", "800037"]}, {"id": "10130012", "name": "GRAU", "values": ["800032", "800033"]}, {"id": "10428002", "name": "CX", "values": ["800027", "800028"]}, {"id": "10106173", "name": "AK", "values": ["800024", "800025"]}, {"id": "10129002", "name": "FFAR", "values": ["800019", "800020"]}, {"id": "10414089", "name": "QQ", "values": ["800016", "800017"]}, {"id": "10207155", "name": "DLQ", "values": ["800006", "800007"]}, {"id": "10127002", "name": "EM", "values": ["800003", "800004"]}, {"id": "10126002", "name": "Krig", "values": ["500062", "500063"]}, {"id": "10424002", "name": "Switchblade", "values": ["500057", "500058"]}, {"id": "10125002", "name": "Oden", "values": ["500050", "500047"]}, {"id": "10107146", "name": "AK", "values": ["500042", "500041"]}, {"id": "10124002", "name": "Kilo", "values": ["500037", "500036"]}, {"id": "10420002", "name": "P", "values": ["500032", "500031"]}, {"id": "10122002", "name": "M", "values": ["500030", "500029"]}, {"id": "10211002", "name": "AMR", "values": ["500011", "500010"]}, {"id": "10101177", "name": "Type", "values": ["800117", "800118"]}, {"id": "10139002", "name": "RAM", "values": ["800104", "800105"]}, {"id": "10432002", "name": "VMP", "values": ["800093", "800094"]}, {"id": "10216019", "name": "LW", "values": ["800075", "800076"]}, {"id": "10135002", "name": "XM", "values": ["800070", "800071"]}, {"id": "10106197", "name": "AKLAVA", "values": ["800061", "800062"]}, {"id": "10431002", "name": "UZI", "values": ["800059", "800060"]}, {"id": "10520036", "name": "JAK", "values": ["800054", "800055"]}, {"id": "10218002", "name": "UNKNOWN", "values": ["116", "0"]}, {"id": "10141211", "name": "BAL", "values": ["800170", "800171"]}, {"id": "10437002", "name": "StaticHV", "values": ["800161", "800162"]}, {"id": "10143002", "name": "ISO Hemlock", "values": ["800147", "800148"]}, {"id": "10436002", "name": "FSS Hurricane", "values": ["800144", "800145"]}, {"id": "10317002", "name": "DP", "values": ["800137", "800138"]}, {"id": "10140002", "name": "Lachmann", "values": ["800132", "800133"]}, {"id": "10416073", "name": "AGR", "values": ["800128", "800129"]}, {"id": "11207002", "name": "SO", "values": ["800124", "800125"]}], "scopes": [{"id": "10132002", "name": "Type", "values": [51, 52, 53]}, {"id": "10130012", "name": "GRAU", "values": [43, 44, 45]}, {"id": "10428002", "name": "CX", "values": [34, 35, 36]}, {"id": "10106173", "name": "AK", "values": [28, 29, 30]}, {"id": "10129002", "name": "FFAR", "values": [40, 41, 42]}, {"id": "10414089", "name": "QQ", "values": [37, 38, 39]}, {"id": "10101177", "name": "Type", "values": [115, 118, 119]}, {"id": "10139002", "name": "RAM", "values": [112, 113, 114]}, {"id": "10216019", "name": "LW", "values": [97, 98, 99]}, {"id": "10432002", "name": "VMP", "values": [100, 101, 102]}, {"id": "10135002", "name": "XM", "values": [83, 86, 87]}, {"id": "10106197", "name": "AKLAVA", "values": [77, 80, 81]}, {"id": "10431002", "name": "UZI", "values": [72, 75, 76]}, {"id": "10520036", "name": "JAK", "values": [66, 69, 70]}, {"id": "10133002", "name": "F", "values": [61, 62, 65]}, {"id": "10314002", "name": "MG", "values": [56, 57, 58]}, {"id": "10218002", "name": "UNKNOWN", "values": [0, 0, 0]}, {"id": "10141211", "name": "BAL", "values": [171, 174, 175]}, {"id": "10437002", "name": "StaticHV", "values": [164, 167, 168]}, {"id": "10143002", "name": "ISO Hemlock", "values": [152, 155, 156]}, {"id": "10436002", "name": "FSS Hurricane", "values": [148, 149, 150]}, {"id": "10317002", "name": "DP", "values": [145, 146, 147]}, {"id": "10140002", "name": "Lachmann", "values": [137, 138, 139]}, {"id": "10416073", "name": "AGR", "values": [134, 135, 136]}, {"id": "11207002", "name": "SO", "values": [123, 124, 125]}], "armor": [{"name": "P Mythic", "values": ["100082", "10420002"]}, {"name": "QQ wakuwaku", "values": ["100594", "10414089"]}, {"name": "Fennec Ascended", "values": ["10582", "10415002"]}, {"name": "MG Debris", "values": ["100920", "10314002"]}, {"name": "Holger DarkFrontier", "values": ["10520", "10309002"]}, {"name": "Holger BR Red", "values": ["10542", "10309001"]}, {"name": "LWTUNDRA Tundra", "values": ["109767", "10216019"]}, {"name": "AMR Redgun", "values": ["10899", "10211002"]}, {"name": "DLQ LotusFlames", "values": ["100531", "10207155"]}, {"name": "AK Hizuki", "values": ["100715", "10106173"]}, {"name": "AK Lava", "values": ["109556", "10106197"]}, {"name": "AK Mythic", "values": ["100233", "10107146"]}, {"name": "MK Redgun", "values": ["10162", "10118002"]}, {"name": "TYPEX Ink", "values": ["100894", "10132002"]}, {"name": "F StarEnergy", "values": ["101052", "10133002"]}, {"name": "XM MechaCore", "values": ["109668", "10135002"]}, {"name": "RAM NEBULA'S Brush", "values": ["109960", "10139002"]}, {"name": "FFARCW BrightBlade", "values": ["100646", "10129002"]}, {"name": "GRAU SBT", "values": ["100846", "10130012"]}, {"name": "Krig IceDrake", "values": ["100416", "10126002"]}, {"name": "EM Redgun", "values": ["100450", "10127002"]}, {"name": "M Forerunner", "values": ["100004", "10122002"]}, {"name": "Kilo FallingAngel", "values": ["100155", "10124002"]}, {"name": "Oden Mythic", "values": ["100287", "10125002"]}, {"name": "JAK Phoenix", "values": ["101094", "10520036"]}, {"name": "ASVAL Redgun", "values": ["10387", "10120002"]}, {"name": "Switchblade XTyuunibyou", "values": ["100350", "10424002"]}, {"name": "CX Reddo", "values": ["100782", "10428002"]}, {"name": "UZI BAM", "values": ["109554", "10431002"]}, {"name": "VMP LiveAndDie", "values": ["109831", "10432002"]}, {"name": "TYPE NMCut", "values": ["110057", "10101177"]}, {"name": "BAL", "values": ["110475", "10141211"], "special": "bal"}, {"name": "ISO Hemlock", "values": ["110368", "10143002"], "special": "iso"}], "tags": {"10133002": "FID", "10314002": "MGID", "10132002": "TypeID", "10130012": "GRAUID", "10428002": "CXID", "10106173": "AKID", "10129002": "FFARID", "10414089": "QQID", "10207155": "DLQID", "10127002": "EMID", "10126002": "KrigID", "10424002": "SwitchbladeID", "10125002": "Oden ID", "10107146": "AK ID", "10124002": "Kilo ID", "10420002": "P ID", "10122002": "M ID", "10211002": "AMR ID", "10309002": "Holger ID", "10141211": "BALID", "10437002": "StaticHVID", "10143002": "ISOHemlockID", "10436002": "FSSHurricaneID", "10317002": "DPID", "10140002": "LachmannID", "10416073": "AGRID", "11207002": "SOID", "10101177": "TypeID", "10139002": "ramID", "10432002": "VMPID", "10216019": "LWID", "10135002": "XMID", "10106197": "AKLAVAID", "10431002": "UZIID", "10520036": "JAKID", "10120002": "ASVAL ID", "10118002": "PEACEKEEPER ID", "10415002": "FENNEC ID"}, "addr": [{"target": "Item2InventoryAddress", "source": "Item2InventoryAddress"}, {"target": "WeaponConfConfigAddress", "source": "WeaponConfAddress"}, {"target": "WeaponConfExtraConfigAddress", "source": "WeaponConfExtraAddress"}, {"target": "WeaponSkinConfigAddress", "source": "WeaponSkinAddress"}, {"target": "KillEffectItemConfConfigAddress", "source": "KillEffectItemConfConfigAddress"}, {"target": "MythicArmorConfigAddress", "source": "MythicArmorConfigAddress"}, {"target": "MythicSightConfigAddress", "source": "MythicSightConfigAddress"}]};
+window.NT=(function(){
+var D=window.NT_DATA;
+function L(s){return String(s).split("\n")}
+function F(e){return{ok:false,err:e}}function OK(o){return{ok:true,out:o}}
+function wr(v,o){return'    MemoryWrite("'+v+'", '+o+', TYPE_DWORD);'}
+function wb(n){return new RegExp("(^|[^A-Za-z0-9_])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^A-Za-z0-9_])")}
+function third(src,off,vals){var out=[],blk=0,inT=false,foundT=false,ins=false;
+function add(){vals.forEach(function(v){out.push(wr(v,off))});ins=true}
+L(src).forEach(function(l){if(l.indexOf("SetSearchRange")>-1){blk++;inT=blk===3;if(inT)foundT=true}
+var has=l.indexOf("MemoryWrite")>-1&&l.indexOf(off)>-1;
+if(inT&&has){if(!ins)add()}else{if(inT&&l.indexOf("ClearResults")>-1&&!ins)add();out.push(l)}});
+return foundT&&ins?out.join("\n"):null}
+function armor(src,v){var blk=0,f1=false,f2=false,out=[];
+L(src).forEach(function(l){if(l.indexOf("SetSearchRange")>-1)blk++;
+if(blk===2&&l.indexOf("MemoryWrite")>-1){if(l.indexOf(", 0x4,")>-1){out.push(wr(v[0],"0x4"));f1=true}else if(l.indexOf(", 0x8,")>-1){out.push(wr(v[1],"0x8"));f2=true}else out.push(l)}else out.push(l)});
+return f1&&f2?out.join("\n"):null}
+function special(src,v,sp){var out=[],act=false,f1=false,f2=false;
+L(src).forEach(function(l){var lo=l.toLowerCase();if(/\[\s*bal\s*\]/.test(lo))act=sp==="bal";else if(/\[\s*iso\s*\]/.test(lo))act=sp==="iso";
+if(act&&l.indexOf("MemoryWrite")>-1){if(l.indexOf("-12")>-1){out.push('kFox::MemoryWrite("'+v[0]+'", -12, Type::TYPE_DWORD);');f1=true}else if(l.indexOf("-16")>-1){out.push('kFox::MemoryWrite("'+v[1]+'", -16, Type::TYPE_DWORD);');f2=true}else out.push(l)}else out.push(l)});
+return f1&&f2?out.join("\n"):null}
+function pick(o){return{k:o.kill&&D.kills.find(function(x){return x.id===o.kill}),s:o.scope&&D.scopes.find(function(x){return x.id===o.scope}),a:o.armor&&D.armor.find(function(x){return x.name===o.armor})}}
+function parseChars(t){var e=[],nm=null,cl=null;L(t).forEach(function(l){var m=l.match(/^\s*\/\/if\s*\(\s*charskin\[\s*"(.*?)"\s*\]\s*\)\s*\{/);
+if(m){nm=m[1];cl=[l]}else if(cl){cl.push(l);if(l.indexOf("break;")>-1){e.push({name:nm,code:cl.join("\n")});nm=null;cl=null}}});return e}
+var run={
+"builder":function(src,o){if(!src.trim())return F("Paste your KOFX source first.");var p=pick(o);
+if(!p.k&&!p.s&&!p.a)return F("Select at least one option.");var r=src;
+if(p.k){r=third(r,"-0x8",p.k.values);if(!r)return F("Kill effect write location not found.")}
+if(p.s){var ord={"MAX LEVEL":[1,2,3],"LEVEL 1":[3,2,1],"LEVEL 2":[3,1,2]}[o.level];if(!ord)return F("Select a scope level first.");
+if(p.s.values.length<3)return F("This weapon does not have three scope values.");
+r=third(r,"-0x14",ord.map(function(i){return p.s.values[i-1]}));if(!r)return F("Scope write location not found.")}
+if(p.a){r=p.a.special?special(r,p.a.values,p.a.special):armor(r,p.a.values);if(!r)return F(p.a.special?"BAL/ISO section or -12/-16 writes not found.":"Armor target block not found.")}
+return OK(r)},
+"mix-skin-ultra":function(src,o){if(!src.trim())return F("Paste your original source first.");var p=pick(o),k=p.k,a=p.a;
+if(!k&&!a)return F("Select an armor skin or a kill effect.");
+var blk=0,fa=false,fk=false,f2=false,f3=false,out=[];
+L(src).forEach(function(l){if(l.indexOf("SetSearchRange")>-1){blk++;if(blk===2)f2=true;if(blk===3)f3=true}
+var mw=l.indexOf("MemoryWrite")>-1;
+if(blk===2&&a&&!fa&&mw&&/,\s*0[xX]0*4\s*,/.test(l)){out.push(wr(a.values[0],"0x4"));fa=true}
+else if(blk===3&&k&&!fk&&mw&&/,\s*-0[xX]0*8\s*,/.test(l)){k.values.forEach(function(v){out.push(wr(v,"-0x8"))});fk=true}
+else out.push(l)});
+if(a&&!f2)return F("SECOND SetSearchRange block was not found.");if(a&&!fa)return F("SECOND block MemoryWrite at 0x4 was not found.");
+if(k&&!f3)return F("THIRD SetSearchRange block was not found.");if(k&&!fk)return F("THIRD block MemoryWrite at -0x8 was not found.");
+return OK(out.join("\n"))},
+"auto-updater":function(src,o){var th=o.thread||"";if(!src.trim())return F("Paste the SkinFinder source first.");if(!th.trim())return F("Paste the Thread.h content first.");
+var ad={},miss=[],tl=L(th);
+D.addr.forEach(function(e){var re=wb(e.source);tl.some(function(l){if(re.test(l)){var m=l.match(/=\s*(0[xX][0-9a-fA-F]+)\s*;/);if(m){ad[e.source]=m[1];return true}}return false});if(!ad[e.source])miss.push(e.source)});
+if(miss.length)return F("Missing or invalid declarations in Thread.h:\n\n"+miss.join("\n"));
+var orig=L(src),lines=orig.slice(),found={};D.addr.forEach(function(e){found[e.target]=false});
+orig.forEach(function(l,i){D.addr.forEach(function(e){if(!found[e.target]&&wb(e.target).test(l)){var c=0;var u=l.replace(/(=\s*)0[xX][0-9a-fA-F]+/,function(m,p){c++;return p+ad[e.source]});if(c){lines[i]=u;found[e.target]=true}}})});
+var m2=D.addr.filter(function(e){return!found[e.target]}).map(function(e){return e.target});
+if(m2.length)return F("Missing or invalid target declarations in SkinFinder:\n\n"+m2.join("\n"));
+return OK(lines.join("\n"))},
+"name-tagger":function(src){if(!src.trim())return F("Paste your source first.");var ls=L(src),out=[],tagged=0,i=0;
+function isTag(l){return/^\s*\/\/\s*\[\s*Skin\s*\]\s*$/.test(l)}
+function wid(l){if(l.indexOf("MemoryWrite")<0)return null;var m=l.match(/,\s*(-?0[xX][0-9a-fA-F]+)\s*,/)||l.match(/,\s*(-?\d+)\s*,/);if(!m)return null;var of=m[1].toLowerCase();if(of!=="-16"&&of!=="-0x10")return null;var q=l.match(/MemoryWrite\s*\(\s*["'](\d+)["']/)||l.match(/MemoryWrite\s*\(\s*(\d+)/);return q?q[1]:null}
+while(i<ls.length){var l=ls[i];if(isTag(l)){var id=null,end=ls.length-1,j=i+1;
+while(j<ls.length){if(isTag(ls[j])){end=j-1;break}if(ls[j].indexOf("ClearResult")>-1){end=j;break}var f=wid(ls[j]);if(f&&!id)id=f;j++}
+var nm=id&&D.tags[id];if(nm){out.push(l.match(/^(\s*)/)[1]+"// ["+nm+"]");tagged++}else out.push(l);
+for(var k=i+1;k<=end;k++)out.push(ls[k]);i=end+1}else{out.push(l);i++}}
+if(!tagged)return F("No matching weapon IDs were found.");return OK(out.join("\n"))},
+"character-generator":function(_,o){var e=parseChars(o.db||"").find(function(x){return x.name===o.char});
+if(!e)return F("Load your ALL SKIN.txt database and select a character.");return OK(e.code)}};
+return{data:D,run:run,parseChars:parseChars}})();
+</script>
+<script>
+(function(){
+/* LOCAL MODE: built-in browser backend (no server). Change SECRET to your own text, THE SAME in both HTML files. */
+var BASE="https://YOUR-DOMAIN.COM",SECRET="CHANGE-THIS-SECRET-IN-BOTH-FILES",K="neonDB",DK="neonDevice",COST=100,mem=null,dm=null;
+function load(){try{var s=localStorage.getItem(K);if(s)return JSON.parse(s)}catch(e){}return mem||{}}
+function D(){var d=load();d.users=d.users||{};d.keys=d.keys||[];d.ledger=d.ledger||[];d.sessions=d.sessions||{};d.redeemed=d.redeemed||[];return d}
+function save(d){mem=d;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function rnd(n){return Array.from(crypto.getRandomValues(new Uint8Array(n))).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function dev(){var v=null;try{v=localStorage.getItem(DK)}catch(e){}v=v||dm;if(!v){v=rnd(8);dm=v;try{localStorage.setItem(DK,v)}catch(e){}}return v}
+async function sha(s){if(crypto.subtle){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(16)}
+async function sign(p){return(await sha(SECRET+"|"+p+"|"+SECRET)).slice(0,32)}
+function b64(s){return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){return atob(s.replace(/-/g,"+").replace(/_/g,"/"))}
+var T=window.NT.run;
+async function route(p,b,tok){
+var d=D(),ss=d.sessions[tok]||null,u=ss&&ss.role==="user"?d.users[ss.username]:null;
+function E(c,e){return[c,{error:e}]}
+function led(n,t,a){d.ledger.unshift({createdAt:new Date().toLocaleString(),username:n,description:t,amount:a});d.ledger=d.ledger.slice(0,300)}
+function mk(r,n){var t=rnd(12);d.sessions[t]={role:r,username:n};return t}
+if(p==="/health")return[200,{ok:true}];
+if(p==="/api/auth/register"||p==="/api/auth/login"){
+var nm=String(b.username||"").trim(),pw=String(b.password||""),k=nm.toLowerCase();
+if(p.slice(-8)==="register"){
+if(!/^[A-Za-z0-9_]{3,20}$/.test(nm))return E(400,"Username: 3-20 letters, numbers or _.");
+if(pw.length<6)return E(400,"Password must be at least 6 characters.");
+if(d.users[k])return E(409,"Username already taken.");
+d.users[k]={username:nm,pass:await sha("pw|"+k+"|"+pw),balance:0,deviceId:dev(),status:"ACTIVE"}}
+else{var x=d.users[k];if(!x||x.pass!==await sha("pw|"+k+"|"+pw))return E(401,"Wrong username or password.")}
+var t=mk("user",k);save(d);return[200,{token:t}]}
+if(p==="/api/admin/login"){
+var an=String(b.username||"").trim(),ap=String(b.password||"");
+if(!d.admin){if(an.length<3||ap.length<6)return E(400,"First sign-in creates the admin account: username 3+ and password 6+ characters.");d.admin={user:an,pass:await sha("adm|"+an+"|"+ap)}}
+else if(d.admin.user!==an||d.admin.pass!==await sha("adm|"+an+"|"+ap))return E(401,"Wrong admin username or password.");
+var at=mk("admin",an);save(d);return[200,{token:at}]}
+if(p.indexOf("/api/admin/")===0){
+if(!ss||ss.role!=="admin")return E(401,"Admin sign-in required.");
+if(p==="/api/admin/overview"){var us=Object.values(d.users);return[200,{users:us.length,pointsInCirculation:us.reduce(function(s,x){return s+x.balance},0),keysRedeemed:d.redeemed.length}]}
+if(p==="/api/admin/users")return[200,{users:Object.values(d.users).map(function(x){return{username:x.username,balance:x.balance,deviceId:x.deviceId,status:x.status}})}];
+if(p==="/api/admin/ledger")return[200,{items:d.ledger}];
+if(p==="/api/admin/keys"&&!b.amount)return[200,{keys:d.keys.map(function(x){var st=d.redeemed.indexOf(x.nonce)>-1?"REDEEMED":(x.exp&&x.exp<Date.now()/1000?"EXPIRED":"ACTIVE");return{keyId:x.keyId,username:x.username,amount:x.amount,expiresAt:x.exp?new Date(x.exp*1000).toLocaleDateString():"Never",status:st}})}];
+if(p==="/api/admin/keys"){
+var am=Number(b.amount),dv=String(b.deviceId||"").trim();
+if(!Number.isInteger(am)||am<1||am>1000000)return E(400,"Amount must be 1 to 1,000,000.");
+if(!dv||dv.indexOf("|")>-1)return E(400,"Invalid device ID.");
+var ex=b.expiryDays>0?Math.floor(Date.now()/1000)+b.expiryDays*86400:0,nc=rnd(4),pl=dv+"|"+am+"|"+ex+"|"+nc,key="ALP3."+b64(pl)+"."+await sign(pl);
+d.keys.unshift({keyId:nc.toUpperCase(),username:b.username,amount:am,exp:ex,nonce:nc});save(d);
+return[200,{key:key,keyId:nc.toUpperCase(),expiresAt:ex?new Date(ex*1000).toLocaleDateString():"Never"}]}
+var m=p.match(/^\/api\/admin\/users\/([^/]+)\/adjust$/);
+if(m){var tu=d.users[decodeURIComponent(m[1]).toLowerCase()];if(!tu)return E(404,"User not found.");var n=Number(b.amount);if(!Number.isInteger(n)||tu.balance+n<0)return E(400,"Invalid amount (balance cannot go below 0).");tu.balance+=n;led(tu.username,String(b.reason||"Admin adjustment"),n);save(d);return[200,{balance:tu.balance}]}
+return E(404,"Unknown route.")}
+if(!u)return E(401,"Please sign in.");
+if(p==="/api/me")return[200,{user:{username:u.username},balance:u.balance,deviceId:dev()}];
+if(p==="/api/points")return[200,{balance:u.balance}];
+if(p==="/api/activity")return[200,{items:d.ledger.filter(function(x){return x.username===u.username}).map(function(x){return{label:x.description,amount:x.amount,createdAt:x.createdAt}})}];
+if(p==="/api/points/redeem"){
+var ks=String(b.key||"").trim().split(".");
+if(ks.length!==3||ks[0]!=="ALP3")return E(400,"Invalid key format.");
+var pp;try{pp=unb64(ks[1])}catch(e){return E(400,"Invalid key.")}
+if(await sign(pp)!==ks[2])return E(400,"Invalid key signature.");
+var f=pp.split("|"),ea=Number(f[1]),ee=Number(f[2]);
+if(f[0]!==dev())return E(403,"This key belongs to a different device.");
+if(ee&&ee<Date.now()/1000)return E(400,"This key has expired.");
+if(d.redeemed.indexOf(f[3])>-1)return E(409,"Key already redeemed.");
+u.balance+=ea;d.redeemed.push(f[3]);led(u.username,"Key redeemed",ea);save(d);return[200,{balance:u.balance,added:ea}]}
+var r=p.match(/^\/api\/tools\/([\w-]+)\/run$/);
+if(r){var fn=T[r[1]],inp=String(b.input||"");
+if(!fn)return E(404,"Unknown tool.");
+if(u.balance<COST)return[200,{success:false,error:"Not enough points (100 needed)."}];
+var x2;try{x2=fn(inp,b.opts||{})}catch(e){x2={ok:false,err:"Tool error: "+e.message+"."}}
+if(!x2.ok)return[200,{success:false,error:x2.err+" No points charged."}];
+u.balance-=COST;led(u.username,"Tool: "+r[1],-COST);save(d);return[200,{success:true,output:x2.out,balance:u.balance}]}
+return E(404,"Unknown route.")}
+var of=window.fetch.bind(window);
+window.fetch=function(url,o){url=String(url);if(url.indexOf(BASE)!==0)return of(url,o);o=o||{};var h=o.headers||{},tok=String(h.Authorization||h.authorization||"").replace("Bearer ",""),b={};try{b=JSON.parse(o.body||"{}")}catch(e){}
+if(/\/api\/tools\//.test(url))b.opts=window.NT_OPTS||{};return route(url.slice(BASE.length),b,tok).catch(function(e){return[500,{error:"Local error: "+e.message}]}).then(function(r){return new Response(JSON.stringify(r[1]),{status:r[0],headers:{"Content-Type":"application/json"}})})};
+window.addEventListener("DOMContentLoaded",function(){var w=document.getElementById("page-wallet");if(!w)return;var c=document.createElement("div");c.style.cssText="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);margin-top:14px";c.innerHTML='<div class="muted" style="font-size:11px;letter-spacing:.14em">YOUR DEVICE ID (send this to the admin to get a key)</div><div style="font-family:monospace;margin:6px 0;word-break:break-all">'+dev()+'</div><button id="cpDev" style="padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit">COPY ID</button>';w.appendChild(c);document.getElementById("cpDev").onclick=function(){try{navigator.clipboard.writeText(dev())}catch(e){}}});
+})();
+
+</script>
+<script>
+/*
+  NEON TOOLS WEB CLIENT
+  Configure API_BASE to your deployed backend URL.
+  Required backend routes:
+    POST /api/auth/login       {username,password}
+    POST /api/auth/register    {username,password}
+    GET  /api/me               -> {user:{username},balance}
+    GET  /api/points           -> {balance}
+    POST /api/points/redeem    {key} -> {balance,added}
+    GET  /api/activity         -> {items:[{label,amount,createdAt}]}
+    POST /api/tools/:tool/run  {input}
+       Backend MUST execute/validate the action first, then atomically deduct
+       100 points ONLY if successful. Failed actions cost 0. Tool opening is free.
+  Use HTTPS. Do not put database credentials or RSA private keys in this file.
+*/
+const API_BASE = "https://YOUR-DOMAIN.COM"; // change this to your backend URL
+const TOOL_COST = 100;
+const tools = [
+ {id:"builder",name:"Builder",icon:"⌘",desc:"Build kill effect, scope and armor skin writes into your source."},
+ {id:"auto-updater",name:"Auto Updater",icon:"↻",desc:"Copy updated addresses from Thread.h into SkinFinder."},
+ {id:"mix-skin-ultra",name:"Mix Skin Ultra",icon:"◇",desc:"Mix one armor skin and one kill effect in a single pass."},
+ {id:"name-tagger",name:"Name Tagger",icon:"✧",desc:"Replace // [Skin] comments with the matching weapon names."},
+ {id:"character-generator",name:"Character Generator",icon:"▤",desc:"Search your ALL SKIN.txt database and get a character block."}
+];
+let token=null, currentTool=null, authMode="login", balance=0;
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+async function api(path,options={}) {
+ const headers={"Content-Type":"application/json",...(options.headers||{})};
+ if(token) headers.Authorization="Bearer "+token;
+ const response=await fetch(API_BASE+path,{...options,headers});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok) throw new Error(data.error||data.message||`Request failed (${response.status})`);
+ return data;
+}
+function setBalance(v){balance=Number(v)||0;$("balanceHome").innerHTML=balance+' <small>PTS</small>';$("balanceWallet").innerHTML=balance+' <small>PTS</small>'}
+function renderTools(target){$(target).innerHTML=tools.map(t=>`<article class="tool"><div class="glyph">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button data-open-tool="${t.id}">OPEN WORKSPACE ↗</button></article>`).join("")}
+function showPage(page){["home","tools","wallet","activity"].forEach(p=>$("page-"+p).classList.toggle("hidden",p!==page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));}
+async function refreshAccount(){
+ const me=await api("/api/me");$("userTag").textContent=(me.user?.username||"USER").toUpperCase();setBalance(me.balance);
+}
+async function loadActivity(){
+ const d=await api("/api/activity");const items=d.items||[];
+ $("activityList").innerHTML=items.length?items.map(x=>`<div class="item"><div><b>${esc(x.label||"Transaction")}</b><div class="muted" style="font-size:11px">${esc(x.createdAt||"")}</div></div><b class="${Number(x.amount)<0?'danger':'positive'}">${Number(x.amount)>0?"+":""}${Number(x.amount||0)} PTS</b></div>`).join(""):'<div class="muted">No activity yet.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function enterApp(){ $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");showPage("home"); }
+async function authSubmit(e){e.preventDefault();const body={username:$("username").value.trim(),password:$("password").value};try{const d=await api("/api/auth/"+authMode,{method:"POST",body:JSON.stringify(body)});token=d.token;if(!token)throw new Error("Backend did not return an access token.");enterApp();await refreshAccount();renderTools("homeTools");renderTools("allTools");toast("Welcome to NEON TOOLS.");}catch(err){toast(err.message)}}
+document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>{authMode=b.dataset.auth;document.querySelectorAll("[data-auth]").forEach(x=>x.classList.toggle("active",x===b));$("authSubmit").textContent=authMode==="login"?"SIGN IN":"CREATE ACCOUNT";});
+$("authForm").addEventListener("submit",authSubmit);
+document.querySelectorAll(".nav").forEach(b=>b.onclick=async()=>{showPage(b.dataset.page);if(b.dataset.page==="wallet")await refreshAccount().catch(e=>toast(e.message));if(b.dataset.page==="activity")await loadActivity().catch(e=>toast(e.message));});
+document.addEventListener("click",e=>{const go=e.target.closest("[data-goto]");if(go)showPage(go.dataset.goto);const open=e.target.closest("[data-open-tool]");if(open){currentTool=tools.find(t=>t.id===open.dataset.openTool);$("runnerTitle").textContent=currentTool.name;$("runnerDesc").textContent=currentTool.desc+" Opening this page does not spend points.";$("toolInput").value="";$("toolOutput").value="";$("toolRunner").classList.remove("hidden");$("toolRunner").scrollIntoView({behavior:"smooth"});}});
+$("closeRunner").onclick=()=>$("toolRunner").classList.add("hidden");
+$("runTool").onclick=async()=>{
+ if(!currentTool)return;const b=$("runTool");b.disabled=true;$("runStatus").textContent="Processing…";
+ try{
+  const d=await api("/api/tools/"+currentTool.id+"/run",{method:"POST",body:JSON.stringify({input:$("toolInput").value})});
+  if(d.success!==true)throw new Error(d.error||"Tool action failed. No points should be charged.");
+  $("toolOutput").value=typeof d.output==="string"?d.output:JSON.stringify(d.output??{},null,2);
+  if(typeof d.balance==="number")setBalance(d.balance);else await refreshAccount();
+  $("runStatus").textContent="SUCCESS · 100 POINTS CHARGED";toast("Completed successfully. 100 points deducted.");
+ }catch(err){$("runStatus").textContent="FAILED · NO POINTS CHARGED";toast(err.message)}
+ finally{b.disabled=false;}
+};
+$("redeemBtn").onclick=async()=>{const key=$("redeemKey").value.trim();if(!key)return toast("Enter an ALP3 key.");try{const d=await api("/api/points/redeem",{method:"POST",body:JSON.stringify({key})});setBalance(d.balance);$("redeemKey").value="";toast(`Key redeemed. +${d.added} points.`)}catch(e){toast(e.message)}};
+$("logoutBtn").onclick=()=>{token=null;$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("password").value="";};
+(async()=>{try{await fetch(API_BASE+"/health");$("connection").textContent="LOCAL MODE";$("connection").style.color="var(--green)"}catch{$("connection").textContent="API NOT CONNECTED"}})();
+renderTools("homeTools");renderTools("allTools");
+</script>
+<script>
+(function(){
+var D=NT.data,O=window.NT_OPTS={};
+function $(i){return document.getElementById(i)}
+var ti=$("toolInput");if(!ti)return;
+var host=document.createElement("div");host.style.cssText="display:grid;gap:12px;margin:12px 0";ti.parentNode.insertBefore(host,ti);
+var S="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text)";
+var LB='style="display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:5px"';
+function nm(x){var ids={};D.kills.concat(D.scopes).forEach(function(y){if(y.name===x.name)ids[y.id]=1});if(Object.keys(ids).length<2)return x.name;var a=D.armor.find(function(z){return z.values[1]===x.id});return a?a.name:x.name}
+function opt(a,f){return'<option value="">— none —</option>'+a.map(f).join("")}
+function selHtml(id,l,body){return'<label '+LB+'>'+l+'</label><select id="'+id+'" style="'+S+'">'+body+'</select>'}
+var kill=selHtml("oKill","KILL EFFECT (weapon)",opt(D.kills,function(x){return'<option value="'+x.id+'">'+nm(x)+'</option>'}));
+var scope=selHtml("oScope","SCOPE (weapon)",opt(D.scopes,function(x){return'<option value="'+x.id+'">'+nm(x)+'</option>'}))+selHtml("oLevel","SCOPE LEVEL",'<option value="">— select level —</option><option>MAX LEVEL</option><option>LEVEL 1</option><option>LEVEL 2</option>');
+var arm=selHtml("oArmor","ARMOR SKIN",opt(D.armor,function(x){return'<option value="'+x.name+'">'+x.name+'</option>'}));
+var HINT={builder:"Paste your KOFX source (with three SetSearchRange blocks)…","mix-skin-ultra":"Paste your original source (with three SetSearchRange blocks)…","auto-updater":"Paste your SkinFinder Lua source…","name-tagger":"Paste your source with // [Skin] comment lines…"};
+var UI={builder:kill+scope+arm,"mix-skin-ultra":kill+arm,"auto-updater":'<label '+LB+'>THREAD.H CONTENT</label><textarea id="oThread" rows="6" style="'+S+';font-family:monospace" placeholder="Paste your Thread.h here…"></textarea>',"name-tagger":""};
+function bind(m,k){var e=$(m);if(e)e.onchange=function(){O[k]=e.value}}
+function chars(){host.innerHTML='<label '+LB+'>ALL SKIN.txt DATABASE</label><input id="oFile" type="file" accept=".txt,text/plain" style="'+S+'"><div id="oStat" style="font-size:11px;color:var(--muted)"></div><input id="oSearch" placeholder="Search character name…" style="'+S+'"><div id="oList" style="max-height:230px;overflow:auto;display:grid;gap:6px"></div><div id="oSel" style="font-size:11px;color:var(--muted)">● NO CHARACTER SELECTED</div>';
+try{O.db=localStorage.getItem("neonCharDB")||""}catch(e){O.db=""}
+function draw(){var all=NT.parseChars(O.db||""),q=$("oSearch").value.toLowerCase(),m=all.filter(function(x){return!q||x.name.toLowerCase().indexOf(q)>-1});
+$("oStat").textContent=all.length?"AVAILABLE: "+m.length+" / "+all.length:"● Load your ALL SKIN.txt file (saved on this device).";
+$("oList").innerHTML=m.slice(0,150).map(function(x,i){return'<button data-c="'+i+'" style="text-align:left;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text)"></button>'}).join("");
+Array.prototype.forEach.call($("oList").children,function(b,i){b.textContent=m[i].name;b.onclick=function(){O.char=m[i].name;$("oSel").textContent="● SELECTED: "+m[i].name}})}
+$("oSearch").oninput=draw;
+$("oFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){O.db=String(r.result);try{localStorage.setItem("neonCharDB",O.db)}catch(e){}draw()};r.readAsText(f)};draw()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-open-tool]");if(!b)return;var id=b.dataset.openTool;
+Object.keys(O).forEach(function(k){delete O[k]});host.innerHTML="";ti.style.display=id==="character-generator"?"none":"";ti.placeholder=HINT[id]||"";
+if(id==="character-generator"){chars();return}
+host.innerHTML=UI[id]||"";
+bind("oKill","kill");bind("oScope","scope");bind("oLevel","level");bind("oArmor","armor");
+var t=$("oThread");if(t)t.oninput=function(){O.thread=t.value}});
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=document.createElement("canvas");cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none";document.body.prepend(cv);
+var cx=cv.getContext("2d"),W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=[];for(var i=0,n=Math.min(60,Math.floor(W*H/22000));i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,m:Math.random()<.25})}
+rs();addEventListener("resize",rs);
+function fr(){cx.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;cx.fillStyle=a.m?"rgba(255,43,214,.75)":"rgba(0,229,255,.75)";cx.fillRect(a.x,a.y,2,2);
+for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<14000){cx.strokeStyle="rgba(0,229,255,"+.18*(1-d/14000)+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}requestAnimationFrame(fr)}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)fr();
+/* SAVE LOGIN */
+var KS="neonSession",KU="neonUser";
+var lab=document.createElement("label");lab.className="remember";lab.innerHTML='<input type="checkbox" id="rem" checked> Keep me signed in on this device';$("authSubmit").parentNode.insertBefore(lab,$("authSubmit"));
+try{var u=localStorage.getItem(KU);if(u)$("username").value=u}catch(e){}
+$("authForm").addEventListener("submit",function(){try{if($("rem").checked)localStorage.setItem(KU,$("username").value.trim())}catch(e){}},true);
+new MutationObserver(function(){if(!$("appView").classList.contains("hidden")&&$("rem").checked&&token){try{localStorage.setItem(KS,JSON.stringify({t:token,at:Date.now()}))}catch(e){}}}).observe($("appView"),{attributes:true,attributeFilter:["class"]});
+$("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(KS)}catch(e){}});
+try{var s=JSON.parse(localStorage.getItem(KS)||"null");if(s&&s.t&&Date.now()-s.at<30*864e5){token=s.t;refreshAccount().then(function(){enterApp();renderTools("homeTools");renderTools("allTools");toast("Welcome back. Signed in automatically.")}).catch(function(){token=null;try{localStorage.removeItem(KS)}catch(e){}})}}catch(e){}
+/* COPY RESULT */
+var out=$("toolOutput"),fld=out.closest(".field"),cb=document.createElement("button");cb.className="secondary";cb.id="copyRes";cb.style.cssText="width:100%;margin-top:4px";cb.textContent="⧉ COPY RESULT";cb.disabled=true;fld.parentNode.insertBefore(cb,fld.nextSibling);
+function fb(){out.removeAttribute("readonly");out.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed. Select the text manually.")}out.setAttribute("readonly","")}
+function done(){toast("Result copied to clipboard.");cb.textContent="✓ COPIED";setTimeout(function(){cb.textContent="⧉ COPY RESULT"},1600)}
+cb.onclick=function(){if(!out.value)return;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out.value).then(done,fb);else fb()};
+new MutationObserver(function(){var t=$("runStatus").textContent;if(/^SUCCESS/.test(t)&&out.value){cb.disabled=false;out.classList.remove("flash");void out.offsetWidth;out.classList.add("flash");out.scrollIntoView({behavior:"smooth",block:"center"})}else if(/^FAILED|^Processing/.test(t))cb.disabled=true}).observe($("runStatus"),{childList:true,characterData:true,subtree:true});
+document.addEventListener("click",function(e){if(e.target.closest("[data-open-tool]")){cb.disabled=true;out.classList.remove("flash")}});
+})();
+</script>
+</body></html>
